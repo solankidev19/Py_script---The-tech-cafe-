@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | Py-Script The Tech Cafe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/checkout.css">
+</head>
+<body>
+
+<nav class="top-navbar">
+  <div class="nav-logo">
+    <img src="/static/images/logo.jpg" alt="Logo">
+  </div>
+
+  <ul class="nav-menu">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="/menu" id="menuDropdown" role="button"
+         data-bs-toggle="dropdown" aria-expanded="false">
+        Menu
+      </a>
+
+      <ul class="dropdown-menu" aria-labelledby="menuDropdown">
+        <li><a class="dropdown-item" href="/menu#beverages">Beverages</a></li>
+        <li><a class="dropdown-item" href="/menu#signature">Signature</a></li>
+        <li><a class="dropdown-item" href="/menu#sandwiches">Sandwiches</a></li>
+        <li><a class="dropdown-item" href="/menu#desserts">Desserts</a></li>
+      </ul>
+    </li>
+
+    <li><a href="/franchises">Franchise</a></li>
+    <li><a href="/contactus">Contact Us</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="nav-social">
+      <a href="https://www.facebook.com" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+
+    <a href="/cart" class="cart-btn">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cart-count-badge">0</span>
+    </a>
+
+    <i class="fas fa-circle-user profile-icon"></i>
+  </div>
+</nav>
+
+<main class="checkout-page">
+  <div class="checkout-header">
+    <a href="/cart" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Cart</a>
+    <h1>Checkout</h1>
+  </div>
+
+  <div class="checkout-grid">
+    <section class="checkout-card">
+      <h2>Customer Details</h2>
+      <form id="checkout-form">
+        <div class="form-row">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="cust-name" placeholder="Your name" required>
+        </div>
+        <div class="form-row">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="cust-email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-row">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="cust-phone" placeholder="+91 90000 00000" required>
+        </div>
+        <div class="form-row">
+          <label>Address <span class="req">*</span></label>
+          <textarea id="cust-address" rows="3" placeholder="Delivery address" required></textarea>
+        </div>
+      </form>
+    </section>
+
+    <section class="checkout-card">
+      <h2>Payment (Dummy)</h2>
+      <div class="payment-grid">
+        <div class="form-row">
+          <label>Card Number <span class="req">*</span></label>
+          <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+        </div>
+        <div class="form-row">
+          <label>Card Holder <span class="req">*</span></label>
+          <input type="text" id="card-holder" placeholder="Name on card" required>
+        </div>
+        <div class="form-row">
+          <label>Expiry <span class="req">*</span></label>
+          <input type="text" id="card-expiry" placeholder="MM/YY" required>
+        </div>
+        <div class="form-row">
+          <label>CVV <span class="req">*</span></label>
+          <input type="password" id="card-cvv" placeholder="***" required>
+        </div>
+      </div>
+      <button class="btn-pay" id="pay-now" disabled>Pay Now</button>
+      <p class="payment-note">This is a demo payment flow. No real charge will be made.</p>
+    </section>
+
+    <section class="checkout-card" id="order-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-list" id="summary-list"></div>
+      <div class="summary-totals">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax</span>
+          <span id="summary-tax">₹0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="summary-total">₹0</span>
+        </div>
+      </div>
+      <button class="btn-invoice" id="download-invoice" disabled>Download Invoice (PDF)</button>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const CART_KEY = "cartItems"; // Object (hash map) keyed by item id
+const TAX_RATE = 0.05;
+let paymentDone = false;
+let paidInvoiceSnapshot = null;
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function updateCartBadge(cart) {
+  const total = Object.values(cart).reduce((sum, item) => sum + item.qty, 0); // Array from map values
+  const badge = document.getElementById("cart-count-badge");
+  if (badge) badge.innerText = total;
+}
+
+function formatMoney(value) {
+  return "₹" + value.toFixed(2);
+}
+
+function renderSummary() {
+  const cart = getCart();
+  const list = document.getElementById("summary-list");
+  list.innerHTML = "";
+
+  let subtotal = 0;
+  Object.values(cart).forEach((item) => { // Array iteration
+    const name = item.item_name || item.name || item.title || "Item";
+    const price = parseFloat(item.price || "0");
+    const lineTotal = price * item.qty;
+    subtotal += lineTotal;
+
+    const row = document.createElement("div");
+    row.className = "summary-item";
+    row.innerHTML = `
+      <div class="summary-name">${name} <span class="summary-qty">x${item.qty}</span></div>
+      <div class="summary-price">${formatMoney(lineTotal)}</div>
+    `;
+    list.appendChild(row);
+  });
+
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + tax;
+
+  document.getElementById("summary-subtotal").innerText = formatMoney(subtotal);
+  document.getElementById("summary-tax").innerText = formatMoney(tax);
+  document.getElementById("summary-total").innerText = formatMoney(total);
+  updateCartBadge(cart);
+}
+
+function isFilled(id) {
+  const el = document.getElementById(id);
+  return !!(el && el.value && el.value.trim());
+}
+
+function validateReadyToPay() {
+  const customerOk =
+    isFilled("cust-name") &&
+    isFilled("cust-email") &&
+    isFilled("cust-phone") &&
+    isFilled("cust-address");
+
+  const paymentOk =
+    isFilled("card-number") &&
+    isFilled("card-holder") &&
+    isFilled("card-expiry") &&
+    isFilled("card-cvv");
+
+  const payBtn = document.getElementById("pay-now");
+  if (payBtn) payBtn.disabled = !(customerOk && paymentOk);
+}
+
+function updateInvoiceButton() {
+  const btn = document.getElementById("download-invoice");
+  if (btn) btn.disabled = !paymentDone;
+}
+
+function captureInvoiceSnapshot() {
+  paidInvoiceSnapshot = {
+    cart: getCart(),
+    name: (document.getElementById("cust-name").value || "").trim() || "Customer",
+    email: (document.getElementById("cust-email").value || "").trim(),
+    phone: (document.getElementById("cust-phone").value || "").trim(),
+    address: (document.getElementById("cust-address").value || "").trim(),
+  };
+}
+
+function downloadInvoice() {
+  if (!paymentDone) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  doc.setFont("helvetica", "normal");
+  doc.setCharSpace(0);
+
+  const snapshot = paidInvoiceSnapshot || {
+    cart: getCart(),
+    name: document.getElementById("cust-name").value || "Customer",
+    email: document.getElementById("cust-email").value || "",
+    phone: document.getElementById("cust-phone").value || "",
+    address: document.getElementById("cust-address").value || "",
+  };
+
+  const cart = snapshot.cart || {};
+  const name = snapshot.name || "Customer";
+  const email = snapshot.email || "";
+  const phone = snapshot.phone || "";
+  const address = snapshot.address || "";
+
+  doc.setFontSize(16);
+  doc.text("Py-Script The Tech Cafe", 14, 18);
+  doc.setFontSize(12);
+  doc.text("Invoice", 14, 26);
+
+  doc.text(`Name: ${name}`, 14, 38);
+  doc.text(`Email: ${email}`, 14, 45);
+  doc.text(`Phone: ${phone}`, 14, 52);
+  doc.text(`Address: ${address}`, 14, 59);
+
+  let y = 74;
+  doc.setFontSize(12);
+  doc.text("Items:", 14, y);
+  y += 8;
+
+  let subtotal = 0;
+  Object.values(cart).forEach((item) => { // Array iteration
+    const itemName = item.item_name || item.name || item.title || "Item";
+    const price = parseFloat(item.price || "0");
+    const lineTotal = price * item.qty;
+    subtotal += lineTotal;
+    const lineText = `${itemName} x${item.qty} - ${formatMoneyPdf(lineTotal)}`;
+    doc.text(lineText, 14, y);
+    y += 7;
+    if (y > 270) {
+      doc.addPage();
+      y = 20;
+    }
+  });
+
+  const tax = subtotal * TAX_RATE;
+  const total = subtotal + tax;
+
+  y += 6;
+  doc.text(`Subtotal: ${formatMoneyPdf(subtotal)}`, 14, y);
+  y += 7;
+  doc.text(`Tax: ${formatMoneyPdf(tax)}`, 14, y);
+  y += 7;
+  doc.text(`Total: ${formatMoneyPdf(total)}`, 14, y);
+
+  doc.save("invoice.pdf");
+}
+
+function formatMoneyPdf(value) {
+  return "Rs " + value.toFixed(2);
+}
+
+function clearCheckoutFields() {
+  ["cust-name","cust-email","cust-phone","cust-address","card-number","card-holder","card-expiry","card-cvv"]
+    .forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+}
+
+document.getElementById("download-invoice").addEventListener("click", downloadInvoice);
+document.getElementById("pay-now").addEventListener("click", (e) => {
+  e.preventDefault();
+  captureInvoiceSnapshot();
+  paymentDone = true;
+  updateInvoiceButton();
+  localStorage.removeItem(CART_KEY);
+  clearCheckoutFields();
+  validateReadyToPay();
+  renderSummary();
+  alert("Payment successful.");
+});
+
+["cust-name","cust-email","cust-phone","cust-address","card-number","card-holder","card-expiry","card-cvv"]
+  .forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", validateReadyToPay);
+  });
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderSummary();
+  validateReadyToPay();
+  updateInvoiceButton();
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+

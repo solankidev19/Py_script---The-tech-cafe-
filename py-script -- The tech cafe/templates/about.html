@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Py-Script The Tech Cafe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS first -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Your custom styles last so they can override Bootstrap if needed -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/about.css">
+
+  
+</head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<nav class="top-navbar">
+  <!-- LEFT : LOGO -->
+  <div class="nav-logo">
+    <img src="/static/images/logo.jpg" alt="Logo">
+  </div>
+
+  <!-- CENTER : MENU -->
+  <ul class="nav-menu">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about" class="active">About</a></li>
+   <li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle"
+     href="#"
+     id="menuDropdown"
+     role="button"
+     data-bs-toggle="dropdown"
+     aria-expanded="false">
+    Menu
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="/menu#beverages">Beverages</a></li>
+    <li><a class="dropdown-item" href="/menu#signatures">Signature</a></li>
+    <li><a class="dropdown-item" href="/menu#sandwiches">Sandwiches</a></li>
+    <li><a class="dropdown-item" href="/menu#desserts">Desserts</a></li>
+  </ul>
+</li>
+
+
+    <li><a href="/franchises">Franchise</a></li>
+    <li><a href="/contactus">Contact Us</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+  </ul>
+
+  <!-- RIGHT : SOCIAL + CART + PROFILE -->
+  <div class="nav-right">
+    <!-- Social -->
+    <div class="nav-social">
+      <a href="https://www.facebook.com" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+
+    <!-- Cart -->
+    <a href="/cart" class="cart-btn">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cart-count-badge">0</span>
+    </a>
+
+    <!-- Profile -->
+    <i class="fas fa-circle-user profile-icon"></i>
+  </div>
+</nav>
+  <!-- ================= ABOUT HERO ================= -->
+  <section class="about-hero">
+    <div class="about-overlay">
+      <img src="/static/images/about.jpg" alt="">
+    </div>
+
+    <div class="about-hero-content">
+      <h1> Coffee is the flint.<br>
+        Community makes it the flame.</h1>
+      <p>
+       At Py-Script : The tech cafe, people our baristas and guests are at the center. <br>
+        Our robot is the servant: it handles the busywork so conversations can breathe,<br>
+         giving us both a spark and a destination for connection. We deliver top‑tier  <br>
+         drinks with speed and consistency so teams have more time to welcome guests and grow community.
+      </p>
+    </div>
+  </section>
+  <section class="beliefs-section">
+  <h2 class="beliefs-title">What We Believe</h2>
+
+  <div class="beliefs-grid">
+    <div class="belief-card">
+      <h3>People over transactions</h3>
+      <p>
+        Cafés are modern town squares. We design for conversations,
+        not just orders.
+      </p>
+    </div>
+
+    <div class="belief-card">
+      <h3>Quality without compromise</h3>
+      <p>
+        Precision and consistency ensure barista-level excellence —
+        every time.
+      </p>
+    </div>
+
+    <div class="belief-card">
+      <h3>More businesses surviving</h3>
+      <p>
+        Lower overhead and simpler operations keep doors open
+        and standards high.
+      </p>
+    </div>
+
+    <div class="belief-card">
+      <h3>Less wait. More we.</h3>
+      <p>
+        Faster service creates space for real engagement
+        and repeat visits.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- ================= IMAGE STRIP ================= -->
+<section class="about-gallery-strip">
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="/static/images/b14.jpg" alt="Cafe ambience">
+    </div>
+
+    <div class="gallery-item">
+      <img src="/static/images/b6.jpg" alt="Coffee brewing">
+    </div>
+
+    <div class="gallery-item">
+      <img src="/static/images/b12.jpg" alt="Signature drinks">
+    </div>
+  </div>
+</section>
+
+
+<section class="story-section">
+  <div class="story-container">
+
+    <!-- Image -->
+    <div class="story-image">
+      <img src="/static/images/ourstory.jpg" alt="Our Story">
+    </div>
+
+    <!-- Text -->
+    <div class="story-content">
+      <h2>Our Story</h2>
+
+      <p>
+        We started with a question:
+        <em>Can cafés be faster, smarter, and more sustainable — without losing their soul?</em>
+        What began as a bold idea is now brewing daily in cities across the country.
+      </p>
+
+      <p>
+        We’re not just building robotic coffee shops —
+        we’re building <strong>community infrastructure</strong>
+        for the future of food & beverage.
+      </p>
+    </div>
+
+  </div>
+</section>
+<section class="promise-section">
+  <div class="promise-container">
+    <h2 class="promise-title">Our Promise</h2>
+
+    <div class="promise-grid">
+      <div class="promise-card">
+        <img src="/static/images/about1.jpg" alt="Human connection">
+        <div class="promise-content">
+          <h4>Human connection first</h4>
+          <p>Hospitality is the point; coffee is the flint.</p>
+        </div>
+      </div>
+
+      <div class="promise-card">
+        <img src="/static/images/about2.jpg" alt="Top-tier quality">
+        <div class="promise-content">
+          <h4>Top-tier quality, consistently</h4>
+          <p>Precision in the cup, warmth in the room.</p>
+        </div>
+      </div>
+
+      <div class="promise-card">
+        <img src="/static/images/about3.jpg" alt="Automation">
+        <div class="promise-content">
+          <h4>Automation that serves people</h4>
+          <p>Robots as quiet helpers — not the show.</p>
+        </div>
+      </div>
+
+      <div class="promise-card">
+        <img src="/static/images/about4.jpg" alt="Efficiency">
+        <div class="promise-content">
+          <h4>Efficient, lower-waste operations</h4>
+          <p>Smarter processes, cleaner footprint.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  window.addEventListener("load", () => {
+    document
+      .querySelector(".about-hero-content")
+      .classList.add("show");
+  });
+</script>
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <!-- ABOUT -->
+    <div class="footer-col">
+      <h4>ABOUT US</h4>
+      <p>
+        Famous for its diverse range of delicious coffee, Py-Script : The Tech Cafe
+        is one of the most talked about cafés in Ahmedabad, India with our
+        lip-smacking collection of hot & cold beverages paired with our
+        snacks and desserts now attracting hundreds of coffee-lovers to our hub.
+      </p>
+    </div>
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>QUICK LINK</h4>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/franchises">Franchise</a></li>
+        <li><a href="/contactus">contact Us</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+      </ul>
+    </div>
+    <!-- REACH US -->
+    <div class="footer-col">
+      <h4>REACH US</h4>
+
+      <p>
+        📍 1-2, Devangan Flats,<br>
+        H.L. Commerce College Road,<br>
+        Navrangpura, Ahmedabad – 380009,<br>
+        Gujarat, India
+      </p>
+
+      <p>
+        ✉ <a href="mailto:info@shambhuscoffeebar.com">
+          pyscript@gmail.com
+        </a>
+      </p>
+
+      <p>📞 <a href="tel:+918401012333">+91 84010 12333</a></p>
+      <p><strong>For Business Purpose only:</strong></p>
+      <p>📞 <a href="tel:+918155889955">+91 81558 89955</a></p>
+
+     <div class="footer-social">
+        <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2022 Py-Script The Tech Cafe. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const CART_KEY = "cartItems";
+(() => {
+  let cart = {};
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY)) || {};
+  } catch (e) {
+    cart = {};
+  }
+  const total = Object.values(cart).reduce((sum, item) => sum + (item.qty || 0), 0);
+  const badge = document.getElementById("cart-count-badge");
+  if (badge) badge.innerText = total;
+})();
+</script>
+</body>
+</html>
+
+
+

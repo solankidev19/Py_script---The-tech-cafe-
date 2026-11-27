@@ -1,0 +1,158 @@
+.checkout-page {
+  background: #f3eded;
+  min-height: 100vh;
+  padding: 110px 8% 40px;
+}
+
+.checkout-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.checkout-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #000;
+  border: 1px solid #000;
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.btn-back:hover {
+  background: #000;
+  color: #fff;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+
+.checkout-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-card h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.req {
+  color: #c00;
+  font-weight: 700;
+}
+
+.form-row input,
+.form-row textarea {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-pay {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-pay:disabled,
+.btn-invoice:disabled {
+  background: #d5d5d5;
+  color: #777;
+  cursor: not-allowed;
+  border-color: #d5d5d5;
+  box-shadow: none;
+}
+
+.payment-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.summary-qty {
+  color: #777;
+  margin-left: 6px;
+}
+
+.summary-totals {
+  margin-top: 14px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.summary-row.total {
+  font-weight: 700;
+}
+
+.btn-invoice {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid #000;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-invoice:hover {
+  background: #000;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

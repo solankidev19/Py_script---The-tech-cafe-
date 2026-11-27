@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Py-Script The Tech Cafe</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS first -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Your custom styles last so they can override Bootstrap if needed -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<nav class="top-navbar">
+  <!-- LEFT : LOGO -->
+  <div class="nav-logo">
+    <img src="/static/images/logo.jpg" alt="Logo">
+  </div>
+
+  <!-- CENTER : MENU -->
+  <ul class="nav-menu">
+    <li><a href="/" class="active">Home</a></li>
+    <li><a href="/about">About</a></li>
+   <li class="nav-item dropdown">
+  <a href="/menu"
+  class="nav-link dropdown-toggle"
+     
+     id="menuDropdown"
+     role="button"
+     data-bs-toggle="dropdown"
+     aria-expanded="false">
+    Menu
+  </a>
+
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="/menu#beverages">Beverages</a></li>
+    <li><a class="dropdown-item" href="/menu#signatures">Signature</a></li>
+    <li><a class="dropdown-item" href="/menu#sandwiches">Sandwiches</a></li>
+    <li><a class="dropdown-item" href="/menu#desserts">Desserts</a></li>
+  </ul>
+</li>
+
+
+    <li><a href="/franchises">Franchise</a></li>
+    <li><a href="/contactus">Contact Us</a></li>
+    <li><a href="/feedback">Feedback</a></li>
+  </ul>
+
+  <!-- RIGHT : SOCIAL + CART + PROFILE -->
+  <div class="nav-right">
+    <!-- Social -->
+    <div class="nav-social">
+      <a href="https://www.facebook.com" target="_blank">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com" target="_blank">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+
+    <!-- Cart -->
+    <a href="/cart" class="cart-btn">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cart-count-badge">0</span>
+    </a>
+
+    <!-- Profile -->
+    <i class="fas fa-circle-user profile-icon"></i>
+  </div>
+</nav>
+
+
+
+<div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/static/images/slide1.jpg" class="d-block w-100" alt="Slide 1">
+    </div>
+
+    <div class="carousel-item">
+      <img src="/static/images/slide2.jpg" class="d-block w-100" alt="Slide 2">
+    </div>
+
+    <div class="carousel-item">
+      <img src="/static/images/slide3.jpg" class="d-block w-100" alt="Slide 3">
+    </div>
+  
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+<section class="about-like-section">
+  <div class="about-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="about-text">
+      <h5>WELCOME TO</h5>
+      <h2>Py-Script:- <span>The Tech Café</span></h2>
+
+      <p>
+        Famous for its diverse range of delicious coffee, Py-Script The Tech Café
+        blends technology with taste. A space where creativity meets caffeine,
+        crafted for modern minds and coffee lovers.
+      </p>
+
+      <div class="about-buttons">
+        <a href="/menu" class="btn-filled">OUR MENU</a>
+        <a href="/franchises" class="btn-outline">OUR OUTLETS</a>
+      </div>
+    </div>
+
+   <div class="about-image-single">
+  <img src="/static/images/home.jpg" alt="Py-Script Cafe">
+</div>
+  </div>
+</section>
+<section class="hotspot-section">
+     
+
+  <img src="/static/images/logo1.jpg" alt="Coffee Image">
+
+  <!-- Hotspots -->
+<div class="hotspot h1 coffee"><span>+</span><div class="hotspot-circle">Jasmine White Mocha
+</div></div>
+<div class="hotspot h2 matcha"><span>+</span><div class="hotspot-circle">Seattle Fog
+</div></div>
+<div class="hotspot h3 noncoffee"><span>+</span><div class="hotspot-circle">Coconut Latte
+</div></div>
+<div class="hotspot h4 food"><span>+</span><div class="hotspot-circle">Espresso Martini
+</div></div>
+<div class="hotspot h5 dessert"><span>+</span><div class="hotspot-circle">Guihua Latte
+</div></div>
+
+</section>
+<section class="vision-mission-section">
+  <div class="vm-container">
+
+    <!-- LEFT : TEXT -->
+    <div class="vm-text">
+
+      <div class="vm-block">
+        <h4>OUR VISION</h4>
+        <p>
+          We want more and more people to sketch memorable moments
+          right here in our coffee bar and see our vision turn into
+          reality with flawless customer experiences.
+        </p>
+      </div>
+
+      <hr>
+
+      <div class="vm-block">
+        <h4>OUR MISSION</h4>
+        <p>
+          Consistency is crucial and our mission is to hone in on our
+          expertise of maintaining consistency throughout — be it in
+          terms of superior food & beverage quality, customer experience,
+          ambience, and value for money.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT : VIDEO -->
+    <div class="vm-video-wrapper">
+      <video autoplay muted loop playsinline>
+        <source src="/static/images/video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    
+  </div>
+</section>
+
+
+<section class="promo-banner"> 
+  <img src="/static/images/slide4.jpg" class="w-100" alt="Slide 3"> 
+</section>
+ <section class="quality-section">
+  <div class="quality-container">
+
+    <!-- Left images -->
+    <div class="quality-images">
+      <img src="/static/images/quality2.jpg" class="img-back" alt="Coffee image">
+      <img src="/static/images/quality1.jpg" class="img-front" alt="Coffee cup">
+    </div>
+
+    <!-- Right text -->
+    <div class="quality-text">
+      <h2>UNCOMPROMISED QUALITY GUARANTEED</h2>
+      <p>
+        We understand the difference between a good cup and a great cup and hence,
+        start with perfection from the very core – we call this strengthening the source.
+        Our coffee beans are handpicked from the best of the resources across the nation
+        and these finest beans are sourced directly from the estates to ensure freshness,
+        superior flavour, and consistent quality.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <!-- ABOUT -->
+    <div class="footer-col">
+      <h4>ABOUT US</h4>
+      <p>
+        Famous for its diverse range of delicious coffee, Py-Script : The Tech Cafe
+        is one of the most talked about cafés in Ahmedabad, India with our
+        lip-smacking collection of hot & cold beverages paired with our
+        snacks and desserts now attracting hundreds of coffee-lovers to our hub.
+      </p>
+    </div>
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>QUICK LINK</h4>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/franchises">Franchise</a></li>
+        <li><a href="/contactus">contact Us</a></li>
+        <li><a href="/feedback">Feedback</a></li>
+      </ul>
+    </div>
+    <!-- REACH US -->
+    <div class="footer-col">
+      <h4>REACH US</h4>
+
+      <p>
+        📍 1-2, Devangan Flats,<br>
+        H.L. Commerce College Road,<br>
+        Navrangpura, Ahmedabad – 380009,<br>
+        Gujarat, India
+      </p>
+
+      <p>
+        ✉ <a href="mailto:info@shambhuscoffeebar.com">
+          pyscript@gmail.com
+        </a>
+      </p>
+
+      <p>📞 <a href="tel:+918401012333">+91 84010 12333</a></p>
+      <p><strong>For Business Purpose only:</strong></p>
+      <p>📞 <a href="tel:+918155889955">+91 81558 89955</a></p>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2022 Py-Script The Tech Cafe. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const CART_KEY = "cartItems";
+(() => {
+  // Clear cart when website is opened in a new browser tab/session
+  if (!sessionStorage.getItem("site_session_started")) {
+    localStorage.removeItem(CART_KEY);
+    sessionStorage.setItem("site_session_started", "1");
+  }
+
+  let cart = {};
+  try {
+    cart = JSON.parse(localStorage.getItem(CART_KEY)) || {};
+  } catch (e) {
+    cart = {};
+  }
+  const total = Object.values(cart).reduce((sum, item) => sum + (item.qty || 0), 0);
+  const badge = document.getElementById("cart-count-badge");
+  if (badge) badge.innerText = total;
+})();
+</script>
+</body>
+</html>
+
+
+
